@@ -6,6 +6,7 @@ const {
   updateListing,
   deleteListing,
 } = require('../controllers/listingController');
+const { getListingReviews } = require('../controllers/reviewController');
 const { protect, authorize } = require('../middleware/auth');
 
 const router = express.Router();
@@ -14,8 +15,10 @@ router.route('/').get(getListings).post(protect, authorize('host'), createListin
 
 router
   .route('/:id')
-  .get(getListing)
+  .get(getListings)
   .put(protect, authorize('host'), updateListing)
   .delete(protect, authorize('host'), deleteListing);
+
+router.get('/:id/reviews', getListingReviews);
 
 module.exports = router;
