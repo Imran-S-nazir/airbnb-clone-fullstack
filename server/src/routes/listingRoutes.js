@@ -15,7 +15,7 @@ router.route('/').get(getListings).post(protect, authorize('host'), createListin
 
 router
   .route('/:id')
-  .get(getListings)
+  .get(getListing)
   .put(protect, authorize('host'), updateListing)
   .delete(protect, authorize('host'), deleteListing);
 

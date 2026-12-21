@@ -6,6 +6,8 @@ const authRoutes = require('./routes/authRoutes');
 const errorHandler = require('./middleware/errorHandler');
 const listingRoutes = require('./routes/listingRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const notFound = require('./middleware/notFound');
+const reviewRoutes = require('./routes/reviewRoutes');
 
 const app = express();
 
@@ -15,7 +17,9 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/listings', listingRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/reviews', reviewRoutes);
 
+app.use(notFound);
 app.use(errorHandler);
 
 app.get('/api/health', (req,res) => {
